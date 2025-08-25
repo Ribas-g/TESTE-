@@ -35,3 +35,66 @@ performance:
   target_fps: 10.0  # FPS alvo (10 FPS = 100ms por frame)
   enable_auto_optimization: true  # Otimização automática
   reduce_logging: true  # Reduzir logs para melhorar performance
+
+# Configurações do Sistema Neural
+neural_system:
+  enabled: true  # Ativar sistema neural
+  fallback_to_original: true  # Usar sistema original como fallback
+  max_processing_fps: 10.0  # FPS máximo do processamento neural
+  confidence_threshold: 0.5  # Confiança mínima para usar decisão neural
+  
+  # Configurações do cérebro neural
+  neural_config:
+    # Estados do cérebro
+    brain_states:
+      - "initializing"
+      - "analyzing" 
+      - "planning"
+      - "executing"
+      - "learning"
+      - "adapting"
+      - "idle"
+    
+    # Configurações de processamento
+    processing:
+      max_decision_time: 0.1  # segundos
+      min_confidence: 0.3
+      max_scenarios: 5
+      simulation_depth: 3
+    
+    # Configurações de memória
+    memory:
+      max_history_size: 1000
+      pattern_memory_size: 500
+      learning_rate: 0.1
+      memory_decay: 0.95
+    
+    # Configurações dos neurônios
+    temporal_tracking:
+      enabled: true
+      max_tracked_units: 20
+      prediction_horizon: 10.0
+    
+    pattern_learning:
+      enabled: true
+      learning_rate: 0.1
+      pattern_memory_size: 200
+    
+    scenario_simulation:
+      enabled: true
+      max_scenarios: 5
+      simulation_depth: 3
+    
+    tactical_positioning:
+      enabled: true
+      position_optimization: true
+    
+    intelligent_combos:
+      enabled: true
+      max_combo_cards: 4
+      timing_precision: 0.1
+    
+    enemy_movement_prediction:
+      enabled: true
+      prediction_horizon: 8.0
+      min_prediction_confidence: 0.6

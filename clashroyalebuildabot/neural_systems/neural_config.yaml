@@ -1,0 +1,228 @@
+# Configuração do Sistema Neural
+# =============================
+
+# Configurações Gerais
+neural_system:
+  enabled: true
+  fallback_to_original: true
+  max_processing_fps: 10.0
+  confidence_threshold: 0.5
+
+# Configurações do Cérebro Neural
+neural_brain:
+  # Estados do cérebro
+  brain_states:
+    - "initializing"
+    - "analyzing" 
+    - "planning"
+    - "executing"
+    - "learning"
+    - "adapting"
+    - "idle"
+  
+  # Configurações de processamento
+  processing:
+    max_decision_time: 0.1  # segundos
+    min_confidence: 0.3
+    max_scenarios: 5
+    simulation_depth: 3
+  
+  # Configurações de memória
+  memory:
+    max_history_size: 1000
+    pattern_memory_size: 500
+    learning_rate: 0.1
+    memory_decay: 0.95
+
+# Configurações dos Neurônios Especializados
+
+# 1. Temporal Tracking Neuron
+temporal_tracking:
+  enabled: true
+  max_tracked_units: 20
+  prediction_horizon: 10.0  # segundos
+  tracking_confidence_threshold: 0.7
+  unit_matching_distance: 2.0
+  max_tracking_frames: 30
+
+# 2. Pattern Learning Neuron  
+pattern_learning:
+  enabled: true
+  learning_rate: 0.1
+  pattern_memory_size: 200
+  confidence_threshold: 0.6
+  min_pattern_occurrences: 3
+  pattern_decay_rate: 0.98
+
+# 3. Scenario Simulation Neuron
+scenario_simulation:
+  enabled: true
+  max_scenarios: 5
+  simulation_depth: 3
+  simulation_timeout: 0.05  # segundos
+  min_simulation_confidence: 0.4
+  scenario_weights:
+    damage_dealt: 0.4
+    tower_damage: 0.3
+    elixir_efficiency: 0.2
+    unit_survival: 0.1
+
+# 4. Tactical Positioning Neuron
+tactical_positioning:
+  enabled: true
+  position_optimization: true
+  angle_precision: 0.1
+  distance_precision: 0.5
+  synergy_bonus: 0.2
+  threat_avoidance: 0.3
+  opportunity_maximization: 0.3
+
+# 5. Intelligent Combos Neuron
+intelligent_combos:
+  enabled: true
+  max_combo_cards: 4
+  timing_precision: 0.1  # segundos
+  combo_confidence_threshold: 0.7
+  synergy_weights:
+    damage_synergy: 0.4
+    support_synergy: 0.3
+    tank_synergy: 0.2
+    spell_synergy: 0.1
+
+# 6. Enemy Movement Prediction Neuron
+enemy_movement_prediction:
+  enabled: true
+  prediction_horizon: 8.0  # segundos
+  min_prediction_confidence: 0.6
+  behavior_analysis_depth: 5
+  pattern_recognition_threshold: 0.7
+  adaptation_rate: 0.1
+
+# Combos Pré-definidos
+predefined_combos:
+  giant_push:
+    name: "Giant Push"
+    cards: ["Giant", "Musketeer", "Bomber"]
+    timing: [0.0, 1.5, 2.0]
+    conditions: ["elixir >= 8", "no_enemy_tanks"]
+    effectiveness: 0.85
+    
+  hog_cycle:
+    name: "Hog Cycle"
+    cards: ["Hog Rider", "Ice Spirit", "Cannon"]
+    timing: [0.0, 0.5, 1.0]
+    conditions: ["elixir >= 6", "enemy_defense_down"]
+    effectiveness: 0.8
+    
+  golem_beatdown:
+    name: "Golem Beatdown"
+    cards: ["Golem", "Night Witch", "Baby Dragon"]
+    timing: [0.0, 2.0, 3.0]
+    conditions: ["elixir >= 9", "late_game"]
+    effectiveness: 0.9
+    
+  lavaloon:
+    name: "LavaLoon"
+    cards: ["Lava Hound", "Balloon", "Minions"]
+    timing: [0.0, 1.5, 2.5]
+    conditions: ["elixir >= 8", "air_defense_weak"]
+    effectiveness: 0.85
+
+# Estratégias por Fase do Jogo
+phase_strategies:
+  early_game:
+    duration: 60  # segundos
+    strategy: "conservative"
+    elixir_threshold: 6
+    aggression_level: 0.3
+    defense_priority: 0.7
+    
+  mid_game:
+    duration: 120  # segundos
+    strategy: "balanced"
+    elixir_threshold: 8
+    aggression_level: 0.6
+    defense_priority: 0.5
+    
+  late_game:
+    duration: 180  # segundos
+    strategy: "aggressive"
+    elixir_threshold: 10
+    aggression_level: 0.8
+    defense_priority: 0.3
+    
+  overtime:
+    duration: 300  # segundos
+    strategy: "all_in"
+    elixir_threshold: 10
+    aggression_level: 0.9
+    defense_priority: 0.2
+
+# Configurações de Performance
+performance:
+  # Limites de recursos
+  max_cpu_usage: 80.0  # percentual
+  max_memory_usage: 85.0  # percentual
+  max_decision_time: 0.1  # segundos
+  
+  # Otimizações
+  enable_caching: true
+  cache_size: 100
+  enable_parallel_processing: true
+  max_parallel_threads: 4
+  
+  # Monitoramento
+  enable_performance_monitoring: true
+  monitoring_interval: 5.0  # segundos
+  log_performance_metrics: true
+
+# Configurações de Debug
+debug:
+  enable_debug_mode: false
+  log_neural_decisions: true
+  log_brain_state_changes: true
+  log_neuron_activity: false
+  save_debug_data: false
+  debug_data_path: "debug/neural_data/"
+
+# Configurações de Aprendizado
+learning:
+  # Aprendizado contínuo
+  enable_continuous_learning: true
+  learning_rate: 0.1
+  adaptation_speed: 0.05
+  
+  # Validação de aprendizado
+  validation_threshold: 0.7
+  min_learning_samples: 10
+  max_learning_samples: 1000
+  
+  # Persistência de dados
+  save_learned_patterns: true
+  patterns_file: "data/learned_patterns.json"
+  save_brain_state: true
+  brain_state_file: "data/brain_state.json"
+
+# Configurações de Comunicação
+communication:
+  # Interface com jogador
+  enable_player_communication: false
+  explain_decisions: false
+  show_confidence_levels: false
+  
+  # Logs e relatórios
+  log_decision_reasoning: true
+  generate_performance_reports: true
+  report_interval: 60.0  # segundos
+
+# Configurações de Segurança
+security:
+  # Validação de dados
+  validate_input_data: true
+  max_input_size: 10000
+  sanitize_inputs: true
+  
+  # Proteção contra loops infinitos
+  max_iterations: 1000
+  timeout_protection: true
+  max_execution_time: 1.0  # segundos

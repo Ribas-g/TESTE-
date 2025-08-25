@@ -11,6 +11,7 @@ from PyQt6.QtWidgets import QWidget
 from PyQt6.QtWidgets import QMessageBox
 
 from clashroyalebuildabot.bot.enhanced_bot import EnhancedBot
+from clashroyalebuildabot.bot.neural_enhanced_bot import NeuralEnhancedBot
 from clashroyalebuildabot.bot.bot import pause_event
 from clashroyalebuildabot.gui.animations import start_play_button_animation
 from clashroyalebuildabot.gui.layout_setup import setup_tabs
@@ -171,7 +172,17 @@ class MainWindow(QMainWindow):
     def bot_task(self):
         try:
             logger.info("Iniciando thread do bot...")
-            self.bot = EnhancedBot(actions=self.actions, config=self.config)
+            
+            # Verificar se sistema neural está habilitado
+            neural_enabled = self.config.get('neural_system', {}).get('enabled', False)
+            
+            if neural_enabled:
+                logger.info("🚀 Iniciando Neural Enhanced Bot com sistema neural ativo!")
+                self.bot = NeuralEnhancedBot(actions=self.actions, config=self.config)
+            else:
+                logger.info("🤖 Iniciando Enhanced Bot padrão")
+                self.bot = EnhancedBot(actions=self.actions, config=self.config)
+            
             self.bot.visualizer.frame_ready.connect(
                 self.visualize_tab.update_frame
             )
